@@ -1,0 +1,86 @@
+{
+  "recommendation": {
+    "STORE": {
+      "label": "✅ STORE",
+      "name": "值得保存",
+      "definition": "品質足夠作為未來 review 的參考範例，存入向量資料庫",
+      "condition": "overallScore >= 7 且無明顯分級錯誤"
+    },
+    "DISCARD": {
+      "label": "❌ DISCARD",
+      "name": "不予保存",
+      "definition": "品質不足，不應存入資料庫",
+      "condition": "overallScore < 7 或存在明顯分級錯誤"
+    }
+  },
+  "criteria": [
+    {
+      "key": "overallScore",
+      "label": "整體評分",
+      "description": "綜合所有面向的整體品質分數",
+      "weight": 0.4,
+      "scoreRange": [1, 10],
+      "thresholds": { "good": 7, "acceptable": 5 }
+    },
+    {
+      "key": "severityAccuracy",
+      "label": "分級準確度",
+      "description": "問題嚴重程度分級是否合理，與實際風險相符",
+      "weight": 0.3,
+      "scoreRange": [1, 10],
+      "thresholds": { "good": 7, "acceptable": 5 },
+      "rubric": [
+        { "score": 10, "label": "完美超越", "definition": "找出所有問題且分級完全正確，並補充 Claude 未發現的潛在風險" },
+        { "score": 9,  "label": "近乎完整", "definition": "所有 CRITICAL / HIGH 正確，中低級問題分級只有極少偏差" },
+        { "score": 8,  "label": "準確完整", "definition": "所有 CRITICAL / HIGH 正確，少數 MEDIUM 分級偏高或偏低一級" },
+        { "score": 7,  "label": "大致正確", "definition": "CRITICAL / HIGH 大多正確，有 1~2 個 MEDIUM 被誤標為 HIGH 或反之" },
+        { "score": 6,  "label": "部分準確", "definition": "嚴重問題方向正確但有遺漏，或多個 MEDIUM / LOW 分級錯誤" },
+        { "score": 5,  "label": "相同覆蓋", "definition": "找出的問題與參考 review 完全相同甚至更多，但分級有明顯偏差" },
+        { "score": 4,  "label": "嚴重相符", "definition": "所有 CRITICAL / HIGH 問題皆識別，但 MEDIUM / LOW 有大量遺漏或錯誤" },
+        { "score": 3,  "label": "部分識別", "definition": "只識別出部分 CRITICAL / HIGH，多數中低級問題分級嚴重錯誤" },
+        { "score": 2,  "label": "嚴重遺漏", "definition": "大多數嚴重問題未被識別，主要只找到低風險問題" },
+        { "score": 1,  "label": "幾乎無效", "definition": "幾乎未識別出重要問題，分級嚴重錯誤或與實際風險完全不符" }
+      ]
+    },
+    {
+      "key": "clarityScore",
+      "label": "說明清晰度",
+      "description": "問題描述是否清楚易懂，讓開發者能理解問題所在",
+      "weight": 0.15,
+      "scoreRange": [1, 10],
+      "thresholds": { "good": 7, "acceptable": 5 },
+      "rubric": [
+        { "score": 10, "label": "極度清晰", "definition": "說明精準、附有程式碼範例，開發者無需追問即可理解並修正" },
+        { "score": 9,  "label": "非常清晰", "definition": "說明完整且易懂，指出具體檔案與行號" },
+        { "score": 8,  "label": "清晰易懂", "definition": "說明清楚，有足夠上下文，偶爾缺少具體行號" },
+        { "score": 7,  "label": "大致清晰", "definition": "說明可理解，但部分描述稍嫌籠統" },
+        { "score": 6,  "label": "尚可理解", "definition": "主要意思清楚，但有些問題描述需要開發者自行推斷" },
+        { "score": 5,  "label": "普通", "definition": "說明基本完整，但缺乏具體細節，理解需靠背景知識" },
+        { "score": 4,  "label": "不夠清晰", "definition": "說明模糊，開發者需要追問才能理解問題所在" },
+        { "score": 3,  "label": "難以理解", "definition": "大多數說明含糊，缺乏足夠資訊定位問題" },
+        { "score": 2,  "label": "極度模糊", "definition": "說明幾乎無法理解，沒有具體指向" },
+        { "score": 1,  "label": "無效說明", "definition": "完全沒有說明或說明與問題無關" }
+      ]
+    },
+    {
+      "key": "actionabilityScore",
+      "label": "修改可行性",
+      "description": "提供的修改建議是否具體可執行，有明確方向",
+      "weight": 0.15,
+      "scoreRange": [1, 10],
+      "thresholds": { "good": 7, "acceptable": 5 },
+      "rubric": [
+        { "score": 10, "label": "完整可執行", "definition": "提供完整修改程式碼範例，開發者可直接套用" },
+        { "score": 9,  "label": "高度可行", "definition": "提供具體修改方向與虛擬碼，實作路徑非常清楚" },
+        { "score": 8,  "label": "具體可行", "definition": "修改建議明確，指出改法與替代方案" },
+        { "score": 7,  "label": "大致可行", "definition": "建議方向正確，但缺少部分實作細節" },
+        { "score": 6,  "label": "方向正確", "definition": "建議方向對，但需要開發者自行研究具體做法" },
+        { "score": 5,  "label": "普通建議", "definition": "提供一般性建議，沒有針對當前程式碼的具體說明" },
+        { "score": 4,  "label": "過於籠統", "definition": "建議太抽象，難以直接轉換為修改行動" },
+        { "score": 3,  "label": "建議不足", "definition": "只指出問題但幾乎沒有提供改善方向" },
+        { "score": 2,  "label": "建議無效", "definition": "建議與問題不符或不可行" },
+        { "score": 1,  "label": "無建議", "definition": "完全沒有提供修改建議" }
+      ]
+    }
+  ]
+}

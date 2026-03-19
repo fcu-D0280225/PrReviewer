@@ -1,0 +1,36 @@
+{
+  "severities": [
+    {
+      "level": "CRITICAL",
+      "label": "🔴 CRITICAL",
+      "name": "嚴重",
+      "definition": "安全漏洞、資料遺失、系統崩潰風險",
+      "mustFix": true,
+      "mergeBlock": true
+    },
+    {
+      "level": "HIGH",
+      "label": "🟠 HIGH",
+      "name": "高",
+      "definition": "邏輯錯誤、效能嚴重劣化、重大可維護性問題",
+      "mustFix": true,
+      "mergeBlock": true
+    },
+    {
+      "level": "MEDIUM",
+      "label": "🟡 MEDIUM",
+      "name": "中",
+      "definition": "不符合團隊規範、潛在 bug、可讀性問題",
+      "mustFix": false,
+      "mergeBlock": false
+    },
+    {
+      "level": "LOW",
+      "label": "🔵 LOW",
+      "name": "低",
+      "definition": "風格建議、小幅優化、可選改善",
+      "mustFix": false,
+      "mergeBlock": false
+    }
+  ]
+}

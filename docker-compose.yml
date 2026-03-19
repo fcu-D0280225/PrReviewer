@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      PORT: 3001
+      NODE_ENV: production
+      CHROMA_HOST: chroma
+      CHROMA_PORT: 8000
+    ports:
+      - "3001:3001"
+    volumes:
+      # 掛載本機的 Claude Code 認證設定，讓 Agent SDK 能用你的訂閱方案
+      - ~/.claude:/root/.claude:ro
+    depends_on:
+      - chroma
+    restart: unless-stopped
+
+  chroma:
+    image: chromadb/chroma:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma-data:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+    restart: unless-stopped
+
+volumes:
+  chroma-data:

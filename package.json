@@ -1,0 +1,39 @@
+{
+  "name": "bitbucket-pr-reviewer",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "LLM_PROVIDER=local  concurrently -n server,client -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:claude": "LLM_PROVIDER=claude concurrently -n server,client -c magenta,green \"npm run dev:server:claude\" \"npm run dev:client\"",
+    "dev:server": "LLM_PROVIDER=local   node --watch src/index.js",
+    "dev:server:claude": "LLM_PROVIDER=claude  node --watch src/index.js",
+    "dev:client": "vite",
+    "build": "vite build",
+    "start": "NODE_ENV=production LLM_PROVIDER=local  node src/index.js",
+    "start:claude": "NODE_ENV=production LLM_PROVIDER=claude node src/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "latest",
+    "@anthropic-ai/sdk": "^0.78.0",
+    "@qdrant/js-client-rest": "^1.17.0",
+    "axios": "^1.7.7",
+    "chromadb": "^3.3.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "express-async-errors": "^3.1.1",
+    "jsonrepair": "^3.13.3",
+    "mammoth": "^1.12.0",
+    "morgan": "^1.10.0",
+    "multer": "^2.1.1",
+    "openai": "^6.29.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "unpdf": "^1.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.2",
+    "concurrently": "^9.1.0",
+    "vite": "^5.4.8"
+  }
+}
